@@ -1,0 +1,4 @@
+@font-face{font-family:DGAnton;src:url("fonts/Anton.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:DGInter;src:url("fonts/Inter.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root[data-theme]{--body-font:DGInter,Arial,sans-serif;--display-font:DGAnton,Impact,'Arial Black',Arial,sans-serif;--display-weight:400;--display-stroke:0px;--display-scale:1}
+@media(max-width:700px){:root[data-theme]{--display-scale:1;--display-stroke:0px}}
