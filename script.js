@@ -1,4 +1,27 @@
-(()=>{'use strict';const root=document.documentElement,theme=document.getElementById('theme'),nav=document.getElementById('navigation');function updateTheme(){const light=root.dataset.theme==='light';theme.setAttribute('aria-pressed',String(light));theme.setAttribute('aria-label',`Switch to ${light?'dark':'light'} mode`);}updateTheme();theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('radical-theme',root.dataset.theme)}catch(e){}updateTheme()});
+(()=>{'use strict';const root=document.documentElement,theme=document.getElementById('theme'),nav=document.getElementById('navigation');function updateTheme(){const light=root.dataset.theme==='light';theme.setAttribute('aria-pressed',String(light));theme.setAttribute('aria-label',`Switch to ${light?'dark':'light'} mode`);}updateTheme();
+/* DG-MU002-LIVE-FADE-3 */
+const fadeMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let fadeTimer=0;
+theme.addEventListener('click',()=>{
+  if(fadeTimer) return;
+  if(!fadeMotion.matches){
+    root.classList.add('dg-live-fade','dg-live-prep');
+    // Establish the outgoing styles before changing the theme variables.
+    getComputedStyle(document.body).backgroundColor;
+    getComputedStyle(document.querySelector('.art-light')).opacity;
+    getComputedStyle(document.querySelector('.art-shade'),'::after').opacity;
+    getComputedStyle(document.querySelector('.tile'),'::after').opacity;
+    root.classList.remove('dg-live-prep');
+    fadeTimer=window.setTimeout(()=>{
+      root.classList.remove('dg-live-fade');
+      fadeTimer=0;
+    },680);
+  }
+  root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
+  try{localStorage.setItem('radical-theme',root.dataset.theme)}catch(e){}
+  updateTheme();
+});
+
 /* DG5-COMPACT-NAV-1 */
 const header = document.querySelector('.site-header');
 const scrollPosition = () => Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));

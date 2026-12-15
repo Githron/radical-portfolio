@@ -91,3 +91,74 @@ html{scroll-padding-top:100px}
  .site-header nav{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){.site-header{transition:none!important}}
+
+/* DG-MU002-LIVE-FADE-3: live DOM color and artwork fade, no view snapshots. */
+@media(prefers-reduced-motion:no-preference){
+ :root.dg-live-fade body,
+ :root.dg-live-fade .content,
+ :root.dg-live-fade .work-row,
+ :root.dg-live-fade .tiles,
+ :root.dg-live-fade .tile,
+ :root.dg-live-fade .brand img,
+ :root.dg-live-fade .theme,
+ :root.dg-live-fade .contact-links .text-link,
+ :root.dg-live-fade .button{
+   transition:background-color 600ms ease,color 600ms ease,border-color 600ms ease;
+ }
+ /* Keep the original deployed opacity/transform animation intact. */
+ :root.dg-live-fade .site-header{
+   transition:opacity .24s ease,transform .24s ease,background-color 600ms ease,color 600ms ease;
+ }
+ :root.dg-live-fade .tile img{transition:transform .45s}
+ :root.dg-live-fade h1,:root.dg-live-fade .intro,
+ :root.dg-live-fade .roles,:root.dg-live-fade .tech,
+ :root.dg-live-fade .work-no,:root.dg-live-fade .status,
+ :root.dg-live-fade .footer-note,:root.dg-live-fade footer,
+ :root.dg-live-fade .about p,:root.dg-live-fade .contact p,
+ :root.dg-live-fade .section-header>p:last-child,
+ :root.dg-live-fade .hero-index,:root.dg-live-fade .hero-index span:first-child{
+   transition:color 600ms ease;
+ }
+ :root.dg-live-fade .eyebrow span,:root.dg-live-fade .index-dash,
+ :root.dg-live-fade .index-line,:root.dg-live-fade .index-line:before{
+   transition:background-color 600ms ease;
+ }
+ :root.dg-live-fade .hero-art .art-dark{visibility:visible;opacity:1}
+ :root.dg-live-fade .hero-art .art-light{visibility:visible;opacity:0;transition:opacity 600ms ease}
+ :root.dg-live-fade[data-theme=light] .hero-art .art-light{opacity:1}
+ :root.dg-live-fade .art-shade{background:none}
+ :root.dg-live-fade .art-shade:before,:root.dg-live-fade .art-shade:after{
+   content:"";position:absolute;inset:0;pointer-events:none;
+ }
+ :root.dg-live-fade .art-shade:before{
+   background:linear-gradient(90deg,#0b0d12 0%,rgba(11,13,18,.93) 8%,rgba(11,13,18,.58) 30%,rgba(11,13,18,.04) 57%,transparent 100%),linear-gradient(0deg,#0b0d12 0%,rgba(11,13,18,.15) 16%,transparent 40%);
+   opacity:1;transition:opacity 600ms ease;
+ }
+ :root.dg-live-fade .art-shade:after{
+   background:linear-gradient(90deg,#f5f5f5 0%,rgba(245,245,245,.95) 8%,rgba(245,245,245,.68) 30%,rgba(245,245,245,.04) 62%,transparent 100%),linear-gradient(0deg,#f5f5f5 0%,rgba(245,245,245,.1) 16%,transparent 40%);
+   opacity:0;transition:opacity 600ms ease;
+ }
+ :root.dg-live-fade[data-theme=light] .art-shade:before{opacity:0}
+ :root.dg-live-fade[data-theme=light] .art-shade:after{opacity:1}
+ :root.dg-live-fade .tile:before{
+   background:linear-gradient(90deg,rgba(11,13,18,.03) 0%,rgba(11,13,18,.65) 57%,#0b0d12 100%);
+   opacity:1;transition:opacity 600ms ease;
+ }
+ :root.dg-live-fade .tile:after{
+   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+   background:linear-gradient(90deg,rgba(245,245,245,.02) 0%,rgba(245,245,245,.9) 57%,#f5f5f5 100%);
+   opacity:0;transition:opacity 600ms ease;
+ }
+ :root.dg-live-fade[data-theme=light] .tile:before{opacity:0}
+ :root.dg-live-fade[data-theme=light] .tile:after{opacity:1}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+ :root.dg-live-fade .art-shade:before{
+   background:linear-gradient(180deg,#0b0d12 0%,rgba(11,13,18,.5) 22%,transparent 58%,rgba(11,13,18,.06) 83%,#0b0d12 100%);
+ }
+ :root.dg-live-fade .art-shade:after{
+   background:linear-gradient(180deg,#f5f5f5 0%,rgba(245,245,245,.54) 23%,transparent 58%,rgba(245,245,245,.05) 85%,#f5f5f5 100%);
+ }
+}
+/* Initialize outgoing layers without animating their setup. */
+:root.dg-live-prep .art-light, :root.dg-live-prep .art-shade:before, :root.dg-live-prep .art-shade:after, :root.dg-live-prep .tile:before, :root.dg-live-prep .tile:after{transition:none!important}
